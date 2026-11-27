@@ -25,7 +25,7 @@ def cargar_env():
 cargar_env()
 SPREADSHEET_ID = os.getenv("SPREADSHEET_ID", "")
 # Por defecto lee la pestaña 'Register-ID-Query-Service' si no se especifica otra en el .env
-HOJA_NOMBRE = os.getenv("SHEET_NAME", "Register-ID-Query-Service")
+HOJA_NOMBRE = os.getenv("SHEET_NAME", "Register-ID-Query-Service") #REVISAR
 
 def obtener_rango(rango: str) -> str:
     if HOJA_NOMBRE:
@@ -77,7 +77,7 @@ def procesar_registro_sheets():
 
         # 6. Leer Tabla de Items (B4:F25)
         # B: Descripción, C: Cantidad, D: Precio, E: Total (fórmula), F: Proveedor
-        val_items = get_sheet_values(sheets, SPREADSHEET_ID, obtener_rango("B4:G25"))
+        val_items = get_sheet_values(sheets, SPREADSHEET_ID, obtener_rango("B4:G28"))
         items = []
         for fila in val_items:
             if not fila or not fila[0].strip():

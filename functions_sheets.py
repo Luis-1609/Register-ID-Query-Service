@@ -1,9 +1,13 @@
 import os
 import logging
 import time
+# pyrefly: ignore [missing-import]
 from google.auth.transport.requests import Request
+# pyrefly: ignore [missing-import]
 from google.oauth2.credentials import Credentials
+# pyrefly: ignore [missing-import]
 from google_auth_oauthlib.flow import InstalledAppFlow
+# pyrefly: ignore [missing-import]
 from googleapiclient.discovery import build
 
 logger = logging.getLogger("RegisterService.sheets")
