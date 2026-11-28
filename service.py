@@ -185,18 +185,22 @@ def ejecutar_registro_id(
                 page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("textbox", name="Cantidad:").click()
                 page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("textbox", name="Cantidad:").fill(cantidad)
                 
-                """
-                Lo de proveedor difiere de null falta desarrollar (parece que ni es necesario)
+                
+                #Lo de proveedor difiere de null falta desarrollar (parece que ni es necesario)
                 if prov != "":
                     logger.info(f"Buscando proveedor {prov} para item {i+1}...")
-                    page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("button", name="Búsqueda Proveedor").click()
-                    page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("textbox", name="Nombre Corto Proveedor:").click()
+                    page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("button", name="Consulta Proveedor").click()
                     page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("textbox", name="Nombre Corto Proveedor:").fill(str(prov))
                     page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("button", name="Buscar").click()
                     page.locator("iframe[name=\"TargetContent\"]").content_frame.locator("[id=\"VENDOR_ID$0\"]").click()
+                
+                """
+                    page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_label("Nombre Proveedor:").click()
+                    page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_label("Nombre Proveedor:").fill("J & S SUMINISTROS S.C.R.L.")
                 """
                 
-                
+                # SI SE DESEA CAMBIAR LA MONEDA, DEBE SER DESPUES DE SELECCIONAR PROVEEDOR (cosas de centuria)
+
                 # SS debug: campos del item listos antes de añadir
                 page.screenshot(path=f"/app/logs/ss_item_{i+1}_a_campos_listos.png", full_page=True)
 
@@ -204,22 +208,6 @@ def ejecutar_registro_id(
                 page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("button", name="Añadir Art").click()
                 
                 #    Aquí va el IF para manejar el PopUp de advertencia por descripción repetida
-                # Esperar 1 segundo a que PeopleSoft procese o levante la advertencia
-                #page.wait_for_timeout(1000)
-
-                # Verificar si apareció el popup de advertencia (descripción repetida)
-                #btn_ok = page.locator("#okbutton")
-                #btn_ok_frame = page.locator("iframe[name=\"TargetContent\"]").content_frame.locator("#okbutton")
-
-                #if btn_ok.is_visible(timeout=1000):
-                #    logger.warning(f"[ADVERTENCIA] Ítem {i+1} ('{desc}'): Descripción repetida detectada en Centuria. Aceptando diálogo...")
-                #    btn_ok.click(force=True)
-                #    page.wait_for_timeout(1000)
-                #elif btn_ok_frame.is_visible(timeout=500):
-                #    logger.warning(f"[ADVERTENCIA] Ítem {i+1} ('{desc}'): Descripción repetida detectada en frame. Aceptando diálogo...")
-                #    btn_ok_frame.click(force=True)
-                #    page.wait_for_timeout(1000)
-
                 try:
                     # Espera hasta 2.5 segundos a que asome el botón. Apenas aparece, hace click al instante
                     page.locator("#okbutton").click(timeout=2500, force=True)
@@ -232,8 +220,6 @@ def ejecutar_registro_id(
                 # SS debug: resultado después de añadir el item
                 page.screenshot(path=f"/app/logs/ss_item_{i+1}_b_despues_anadir.png", full_page=True)
 
-                
-
                 # SS debug: resultado después de añadir el item
                 page.screenshot(path=f"/app/logs/ss_item_{i+1}_b_despues_anadir.png", full_page=True)
 
@@ -242,7 +228,11 @@ def ejecutar_registro_id(
 
             logger.info("Guardando y Enviando...")
             page.screenshot(path="/app/logs/ss_01_antes_guardar.png", full_page=True)
-            #page.wait_for_timeout(15000)
+            ###
+            ####
+            page.wait_for_timeout(30000)
+            ###
+            ###
             page.locator("iframe[name=\"TargetContent\"]").content_frame.get_by_role("button", name="Guardar y Enviar").click()
             page.screenshot(path="/app/logs/ss_02_despues_guardar.png", full_page=True)
 
